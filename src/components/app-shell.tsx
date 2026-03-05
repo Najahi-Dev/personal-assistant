@@ -100,11 +100,13 @@ export function AppShell({
           )}
         >
           {!collapsed && (
-            <Link href="/dashboard" className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground font-bold text-sm">
+            <Link href="/dashboard" className="flex items-center gap-2.5 group">
+              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-primary-foreground font-bold text-[12px] shadow-sm">
                 PA
               </div>
-              <span className="font-semibold text-sm">Personal Assistant</span>
+              <span className="font-semibold text-[14px] tracking-tight">
+                Personal Assistant
+              </span>
             </Link>
           )}
           <Button
@@ -131,8 +133,8 @@ export function AppShell({
         </div>
 
         {/* Navigation */}
-        <ScrollArea className="flex-1 py-2">
-          <nav className="flex flex-col gap-1 px-2">
+        <ScrollArea className="flex-1 py-3">
+          <nav className="flex flex-col gap-0.5 px-2">
             {navItems.map((item) => {
               const isActive =
                 pathname === item.href || pathname.startsWith(item.href + "/");
@@ -141,15 +143,20 @@ export function AppShell({
                   key={item.href}
                   href={item.href}
                   className={cn(
-                    "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                    "flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
                     isActive
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                      : "text-sidebar-foreground/70",
+                      ? "bg-sidebar-accent text-sidebar-accent-foreground shadow-sm nav-active-glow"
+                      : "text-sidebar-foreground/60 hover:text-sidebar-foreground/90",
                     collapsed && "justify-center px-2",
                   )}
                   title={collapsed ? item.title : undefined}
                 >
-                  <item.icon className="h-4 w-4 shrink-0" />
+                  <item.icon
+                    className={cn(
+                      "h-[18px] w-[18px] shrink-0",
+                      isActive && "text-primary",
+                    )}
+                  />
                   {!collapsed && <span>{item.title}</span>}
                 </Link>
               );
@@ -164,23 +171,26 @@ export function AppShell({
               <Button
                 variant="ghost"
                 className={cn(
-                  "w-full gap-2",
+                  "w-full gap-2.5 rounded-xl",
                   collapsed ? "justify-center px-2" : "justify-start",
                 )}
               >
                 <Avatar className="h-7 w-7">
-                  <AvatarFallback className="text-xs bg-primary/10">
+                  <AvatarFallback className="text-[10px] font-semibold bg-primary/10 text-primary">
                     {initials}
                   </AvatarFallback>
                 </Avatar>
                 {!collapsed && (
-                  <span className="truncate text-xs">{userEmail}</span>
+                  <span className="truncate text-[12px] text-muted-foreground">
+                    {userEmail}
+                  </span>
                 )}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuItem
                 onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+                className="text-[13px]"
               >
                 {theme === "dark" ? (
                   <Sun className="mr-2 h-4 w-4" />
@@ -189,14 +199,17 @@ export function AppShell({
                 )}
                 {theme === "dark" ? "Light mode" : "Dark mode"}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => router.push("/settings")}>
+              <DropdownMenuItem
+                onClick={() => router.push("/settings")}
+                className="text-[13px]"
+              >
                 <Settings className="mr-2 h-4 w-4" />
                 Settings
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 onClick={handleSignOut}
-                className="text-destructive"
+                className="text-destructive text-[13px]"
               >
                 <LogOut className="mr-2 h-4 w-4" />
                 Sign out
@@ -217,7 +230,9 @@ export function AppShell({
           >
             <Menu className="h-5 w-5" />
           </Button>
-          <span className="font-semibold text-sm">Personal Assistant</span>
+          <span className="font-semibold text-[14px] tracking-tight">
+            Personal Assistant
+          </span>
         </header>
 
         {/* Page content */}

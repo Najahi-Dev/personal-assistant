@@ -157,12 +157,14 @@ export default function SkillsPage() {
   }, [list]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 page-enter">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Skills</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight">
+            Skills
+          </h1>
+          <p className="text-[14px] text-muted-foreground mt-0.5">
             Track daily learning and skill development
           </p>
         </div>
@@ -189,53 +191,65 @@ export default function SkillsPage() {
       </div>
 
       {/* Stats */}
-      <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
-        <Card>
+      <div className="grid gap-4 grid-cols-2 md:grid-cols-4 stagger-children">
+        <Card className="card-interactive">
           <CardContent className="p-4 flex items-center gap-3">
-            <Flame className="h-8 w-8 text-orange-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-500/10">
+              <Flame className="h-5 w-5 text-orange-500" />
+            </div>
             <div>
-              <p className="text-2xl font-bold">{streak}</p>
-              <p className="text-xs text-muted-foreground">Day streak</p>
+              <p className="text-[20px] font-bold stat-value">{streak}</p>
+              <p className="text-[11px] text-muted-foreground">Day streak</p>
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="card-interactive">
           <CardContent className="p-4 flex items-center gap-3">
-            <Clock className="h-8 w-8 text-blue-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
+              <Clock className="h-5 w-5 text-blue-500" />
+            </div>
             <div>
-              <p className="text-2xl font-bold">
+              <p className="text-[20px] font-bold stat-value">
                 {Math.round(totalMinutes / 60)}h {totalMinutes % 60}m
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[11px] text-muted-foreground">
                 Total time ({range}d)
               </p>
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="card-interactive">
           <CardContent className="p-4 flex items-center gap-3">
-            <Zap className="h-8 w-8 text-yellow-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10">
+              <Zap className="h-5 w-5 text-amber-500" />
+            </div>
             <div>
-              <p className="text-2xl font-bold">{uniqueSkills.length}</p>
-              <p className="text-xs text-muted-foreground">Skills practiced</p>
+              <p className="text-[20px] font-bold stat-value">
+                {uniqueSkills.length}
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                Skills practiced
+              </p>
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="card-interactive">
           <CardContent className="p-4 flex items-center gap-3">
-            <BarChart3 className="h-8 w-8 text-green-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10">
+              <BarChart3 className="h-5 w-5 text-emerald-500" />
+            </div>
             <div>
-              <p className="text-2xl font-bold">{activeDays}</p>
-              <p className="text-xs text-muted-foreground">Active days</p>
+              <p className="text-[20px] font-bold stat-value">{activeDays}</p>
+              <p className="text-[11px] text-muted-foreground">Active days</p>
             </div>
           </CardContent>
         </Card>
       </div>
 
       {/* Streak Calendar */}
-      <Card>
+      <Card className="animate-fade-in">
         <CardHeader className="pb-3">
-          <CardTitle className="text-base">Activity (last 30 days)</CardTitle>
+          <CardTitle className="text-[14px]">Activity (last 30 days)</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-1.5">
@@ -255,7 +269,7 @@ export default function SkillsPage() {
               </div>
             ))}
           </div>
-          <div className="mt-2 flex items-center gap-3 text-xs text-muted-foreground">
+          <div className="mt-3 flex items-center gap-3 text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1">
               <span className="h-3 w-3 rounded-sm bg-muted inline-block" /> No
               activity
@@ -275,10 +289,10 @@ export default function SkillsPage() {
       {/* Charts */}
       <div className="grid gap-4 md:grid-cols-2">
         {/* Weekly Minutes Chart */}
-        <Card>
+        <Card className="card-interactive">
           <CardHeader className="pb-3">
             <div className="flex items-center justify-between">
-              <CardTitle className="text-base">Weekly Minutes</CardTitle>
+              <CardTitle className="text-[14px]">Weekly Minutes</CardTitle>
               <div className="flex gap-1">
                 {[7, 30, 90].map((d) => (
                   <Button
@@ -305,7 +319,7 @@ export default function SkillsPage() {
                 </BarChart>
               </ResponsiveContainer>
             ) : (
-              <p className="text-center text-sm text-muted-foreground py-8">
+              <p className="text-center text-[13px] text-muted-foreground py-10">
                 No data for this period
               </p>
             )}
@@ -313,9 +327,9 @@ export default function SkillsPage() {
         </Card>
 
         {/* Skill Breakdown Pie */}
-        <Card>
+        <Card className="card-interactive">
           <CardHeader className="pb-3">
-            <CardTitle className="text-base">Skill Breakdown</CardTitle>
+            <CardTitle className="text-[14px]">Skill Breakdown</CardTitle>
           </CardHeader>
           <CardContent>
             {skillBreakdown.length > 0 ? (
@@ -337,18 +351,18 @@ export default function SkillsPage() {
                     <RechartsTooltip />
                   </PieChart>
                 </ResponsiveContainer>
-                <div className="flex-1 space-y-1">
+                <div className="flex-1 space-y-1.5">
                   {skillBreakdown.slice(0, 8).map((s, i) => (
                     <div
                       key={s.name}
-                      className="flex items-center gap-2 text-sm"
+                      className="flex items-center gap-2 text-[13px]"
                     >
                       <span
-                        className="h-3 w-3 rounded-full shrink-0"
+                        className="h-2.5 w-2.5 rounded-full shrink-0"
                         style={{ backgroundColor: COLORS[i % COLORS.length] }}
                       />
                       <span className="truncate flex-1">{s.name}</span>
-                      <span className="text-muted-foreground text-xs">
+                      <span className="text-muted-foreground text-[11px] tabular-nums">
                         {Math.round(s.minutes / 60)}h
                       </span>
                     </div>
@@ -356,7 +370,7 @@ export default function SkillsPage() {
                 </div>
               </div>
             ) : (
-              <p className="text-center text-sm text-muted-foreground py-8">
+              <p className="text-center text-[13px] text-muted-foreground py-10">
                 No skills logged yet
               </p>
             )}
@@ -365,9 +379,9 @@ export default function SkillsPage() {
       </div>
 
       {/* Recent Logs */}
-      <Card>
+      <Card className="animate-fade-in">
         <CardHeader>
-          <CardTitle className="text-base">Recent Logs</CardTitle>
+          <CardTitle className="text-[14px]">Recent Logs</CardTitle>
         </CardHeader>
         <CardContent>
           {isLoading ? (
@@ -377,7 +391,7 @@ export default function SkillsPage() {
               ))}
             </div>
           ) : list.length === 0 ? (
-            <p className="text-sm text-muted-foreground text-center py-4">
+            <p className="text-[13px] text-muted-foreground text-center py-8">
               No skill logs yet. Start logging your learning!
             </p>
           ) : (
@@ -385,11 +399,13 @@ export default function SkillsPage() {
               {list.slice(0, 20).map((log) => (
                 <div
                   key={log.id}
-                  className="flex items-center justify-between rounded-lg border p-3 transition-all hover:shadow-sm"
+                  className="flex items-center justify-between rounded-lg border p-3 transition-all hover:bg-muted/50"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-medium text-sm">{log.skill}</span>
+                      <span className="font-medium text-[13px]">
+                        {log.skill}
+                      </span>
                       <Badge variant="secondary" className="text-xs">
                         {log.minutes} min
                       </Badge>

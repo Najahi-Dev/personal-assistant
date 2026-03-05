@@ -48,20 +48,30 @@ import { toISODate } from "@/lib/utils";
 
 export default function SettingsPage() {
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Settings</h1>
-        <p className="text-muted-foreground">
+    <div className="page-enter space-y-6">
+      <div className="animate-fade-in">
+        <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight">
+          Settings
+        </h1>
+        <p className="text-[14px] text-muted-foreground mt-0.5">
           Manage your profile, preferences, and data
         </p>
       </div>
 
       <Tabs defaultValue="profile" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="profile">Profile</TabsTrigger>
-          <TabsTrigger value="categories">Categories</TabsTrigger>
-          <TabsTrigger value="privacy">Privacy</TabsTrigger>
-          <TabsTrigger value="data">Data</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-4 h-10">
+          <TabsTrigger value="profile" className="text-[13px]">
+            Profile
+          </TabsTrigger>
+          <TabsTrigger value="categories" className="text-[13px]">
+            Categories
+          </TabsTrigger>
+          <TabsTrigger value="privacy" className="text-[13px]">
+            Privacy
+          </TabsTrigger>
+          <TabsTrigger value="data" className="text-[13px]">
+            Data
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="profile">
@@ -109,10 +119,13 @@ function ProfileTab() {
   }
 
   return (
-    <Card>
+    <Card className="card-interactive">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <User className="h-5 w-5" /> Profile
+        <CardTitle className="text-[15px] flex items-center gap-2.5">
+          <div className="icon-box h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center">
+            <User className="h-4 w-4 text-primary" />
+          </div>
+          Profile
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -124,17 +137,20 @@ function ProfileTab() {
           className="space-y-4 max-w-md"
         >
           <div>
-            <Label htmlFor="name">Display Name</Label>
+            <Label htmlFor="name" className="text-[13px]">
+              Display Name
+            </Label>
             <Input
               id="name"
               value={name}
               onChange={(e) => setName(e.target.value)}
+              className="mt-1.5"
             />
           </div>
           <div>
-            <Label>Currency</Label>
+            <Label className="text-[13px]">Currency</Label>
             <Select value={currency} onValueChange={setCurrency}>
-              <SelectTrigger>
+              <SelectTrigger className="mt-1.5">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -150,9 +166,9 @@ function ProfileTab() {
             </Select>
           </div>
           <div>
-            <Label>Locale</Label>
+            <Label className="text-[13px]">Locale</Label>
             <Select value={locale} onValueChange={setLocale}>
-              <SelectTrigger>
+              <SelectTrigger className="mt-1.5">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -187,8 +203,11 @@ function CategoriesTab() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold flex items-center gap-2">
-          <Tag className="h-5 w-5" /> Categories
+        <h2 className="text-[16px] font-semibold flex items-center gap-2.5">
+          <div className="icon-box h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center">
+            <Tag className="h-4 w-4 text-primary" />
+          </div>
+          Categories
         </h2>
         <Dialog open={showAdd} onOpenChange={setShowAdd}>
           <DialogTrigger asChild>
@@ -219,16 +238,16 @@ function CategoriesTab() {
           ))}
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
-          <Card>
+        <div className="grid gap-6 md:grid-cols-2 stagger-children">
+          <Card className="card-interactive">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-green-600">
+              <CardTitle className="text-[13px] font-semibold text-emerald-600 dark:text-emerald-400">
                 Income Categories
               </CardTitle>
             </CardHeader>
             <CardContent>
               {incomeCats.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-[13px] text-muted-foreground italic">
                   No income categories
                 </p>
               ) : (
@@ -236,16 +255,18 @@ function CategoriesTab() {
                   {incomeCats.map((cat) => (
                     <div
                       key={cat.id}
-                      className="flex items-center justify-between rounded-lg border p-2.5"
+                      className="flex items-center justify-between rounded-xl border p-2.5 hover:bg-muted/50 transition-colors duration-200"
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
                         {cat.color && (
                           <span
-                            className="h-3 w-3 rounded-full"
+                            className="h-2.5 w-2.5 rounded-full"
                             style={{ backgroundColor: cat.color }}
                           />
                         )}
-                        <span className="text-sm font-medium">{cat.name}</span>
+                        <span className="text-[13px] font-medium">
+                          {cat.name}
+                        </span>
                       </div>
                       <Button
                         variant="ghost"
@@ -264,15 +285,15 @@ function CategoriesTab() {
               )}
             </CardContent>
           </Card>
-          <Card>
+          <Card className="card-interactive">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm text-red-600">
+              <CardTitle className="text-[13px] font-semibold text-red-600 dark:text-red-400">
                 Expense Categories
               </CardTitle>
             </CardHeader>
             <CardContent>
               {expenseCats.length === 0 ? (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-[13px] text-muted-foreground italic">
                   No expense categories
                 </p>
               ) : (
@@ -280,16 +301,18 @@ function CategoriesTab() {
                   {expenseCats.map((cat) => (
                     <div
                       key={cat.id}
-                      className="flex items-center justify-between rounded-lg border p-2.5"
+                      className="flex items-center justify-between rounded-xl border p-2.5 hover:bg-muted/50 transition-colors duration-200"
                     >
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2.5">
                         {cat.color && (
                           <span
-                            className="h-3 w-3 rounded-full"
+                            className="h-2.5 w-2.5 rounded-full"
                             style={{ backgroundColor: cat.color }}
                           />
                         )}
-                        <span className="text-sm font-medium">{cat.name}</span>
+                        <span className="text-[13px] font-medium">
+                          {cat.name}
+                        </span>
                       </div>
                       <Button
                         variant="ghost"
@@ -323,17 +346,20 @@ function PrivacyTab() {
   if (isLoading) return <Skeleton className="h-48" />;
 
   return (
-    <Card>
+    <Card className="card-interactive">
       <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Shield className="h-5 w-5" /> Privacy
+        <CardTitle className="text-[15px] flex items-center gap-2.5">
+          <div className="icon-box h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center">
+            <Shield className="h-4 w-4 text-primary" />
+          </div>
+          Privacy
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-medium">Privacy Mode</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-[14px] font-medium">Privacy Mode</p>
+            <p className="text-[13px] text-muted-foreground mt-0.5 leading-relaxed">
               When enabled, your financial data will not be sent to the AI
               assistant for analysis. AI insights will only use aggregate,
               anonymized statistics.
@@ -348,17 +374,23 @@ function PrivacyTab() {
         </div>
         <Separator />
         <div>
-          <p className="font-medium mb-2">Data Usage</p>
-          <ul className="text-sm text-muted-foreground space-y-1.5">
-            <li>• All data is stored in your Supabase database (you own it)</li>
-            <li>
-              • AI analysis uses OpenAI gpt-4o-mini with no data retention
+          <p className="text-[14px] font-medium mb-2">Data Usage</p>
+          <ul className="text-[13px] text-muted-foreground space-y-1.5 leading-relaxed">
+            <li className="flex items-start gap-2">
+              <span className="text-primary mt-0.5">•</span> All data is stored
+              in your Supabase database (you own it)
             </li>
-            <li>
-              • Transaction notes are sent for context when privacy mode is off
+            <li className="flex items-start gap-2">
+              <span className="text-primary mt-0.5">•</span> AI analysis uses
+              OpenAI gpt-4o-mini with no data retention
             </li>
-            <li>
-              • Only category-level aggregates are sent when privacy mode is on
+            <li className="flex items-start gap-2">
+              <span className="text-primary mt-0.5">•</span> Transaction notes
+              are sent for context when privacy mode is off
+            </li>
+            <li className="flex items-start gap-2">
+              <span className="text-primary mt-0.5">•</span> Only category-level
+              aggregates are sent when privacy mode is on
             </li>
           </ul>
         </div>
@@ -411,14 +443,17 @@ function DataTab() {
   return (
     <div className="space-y-6">
       {/* Export */}
-      <Card>
+      <Card className="card-interactive">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Download className="h-5 w-5" /> Export Data
+          <CardTitle className="text-[15px] flex items-center gap-2.5">
+            <div className="icon-box h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center">
+              <Download className="h-4 w-4 text-primary" />
+            </div>
+            Export Data
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground mb-4">
+          <p className="text-[13px] text-muted-foreground mb-4">
             Download all your transaction data as a CSV file.
           </p>
           <Button variant="outline" onClick={handleExportAll}>
@@ -428,20 +463,25 @@ function DataTab() {
       </Card>
 
       {/* Delete Account */}
-      <Card className="border-red-200 dark:border-red-900">
+      <Card className="border-red-200 dark:border-red-500/30">
         <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-red-600">
-            <AlertTriangle className="h-5 w-5" /> Danger Zone
+          <CardTitle className="text-[15px] flex items-center gap-2.5 text-red-600">
+            <div className="icon-box h-9 w-9 rounded-xl bg-red-500/10 flex items-center justify-center">
+              <AlertTriangle className="h-4 w-4 text-red-500" />
+            </div>
+            Danger Zone
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[13px] text-muted-foreground leading-relaxed">
             Permanently delete your account and all associated data. This action
             cannot be undone.
           </p>
           <div className="max-w-sm space-y-3">
             <div>
-              <Label htmlFor="confirmDelete">Type DELETE to confirm</Label>
+              <Label htmlFor="confirmDelete" className="text-[13px]">
+                Type DELETE to confirm
+              </Label>
               <Input
                 id="confirmDelete"
                 value={confirmDelete}
@@ -484,16 +524,19 @@ function CategoryForm({
       className="space-y-4"
     >
       <div>
-        <Label htmlFor="catName">Name</Label>
+        <Label htmlFor="catName" className="text-[13px]">
+          Name
+        </Label>
         <Input
           id="catName"
           value={name}
           onChange={(e) => setName(e.target.value)}
           required
+          className="mt-1.5"
         />
       </div>
       <div>
-        <Label>Type</Label>
+        <Label className="text-[13px]">Type</Label>
         <Select value={type} onValueChange={setType}>
           <SelectTrigger>
             <SelectValue />

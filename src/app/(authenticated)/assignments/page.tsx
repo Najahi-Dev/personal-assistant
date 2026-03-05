@@ -55,14 +55,16 @@ const statusLabels: Record<AssignmentStatus, string> = {
 };
 
 const statusColors: Record<AssignmentStatus, string> = {
-  not_started: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
-  in_progress: "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300",
+  not_started:
+    "bg-gray-100 text-gray-600 dark:bg-gray-800/60 dark:text-gray-400",
+  in_progress:
+    "bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300",
   completed:
-    "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300",
+    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300",
   submitted:
-    "bg-purple-100 text-purple-700 dark:bg-purple-900 dark:text-purple-300",
+    "bg-violet-100 text-violet-700 dark:bg-violet-900/60 dark:text-violet-300",
   graded:
-    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300",
+    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300",
 };
 
 const priorityLabels: Record<AssignmentPriority, string> = {
@@ -73,10 +75,10 @@ const priorityLabels: Record<AssignmentPriority, string> = {
 };
 
 const priorityColors: Record<AssignmentPriority, string> = {
-  low: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400",
-  medium: "bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-400",
-  high: "bg-orange-100 text-orange-600 dark:bg-orange-900 dark:text-orange-400",
-  urgent: "bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-400",
+  low: "bg-gray-100 text-gray-600 dark:bg-gray-800/60 dark:text-gray-400",
+  medium: "bg-blue-100 text-blue-600 dark:bg-blue-900/60 dark:text-blue-400",
+  high: "bg-amber-100 text-amber-600 dark:bg-amber-900/60 dark:text-amber-400",
+  urgent: "bg-red-100 text-red-600 dark:bg-red-900/60 dark:text-red-400",
 };
 
 export default function AssignmentsPage() {
@@ -129,12 +131,14 @@ export default function AssignmentsPage() {
   ).length;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 page-enter">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Assignments</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight">
+            Assignments
+          </h1>
+          <p className="text-[14px] text-muted-foreground mt-0.5">
             Track semester assignments and deadlines
           </p>
         </div>
@@ -162,46 +166,56 @@ export default function AssignmentsPage() {
       </div>
 
       {/* Stats Row */}
-      <div className="grid gap-4 grid-cols-2 md:grid-cols-4">
-        <Card>
+      <div className="grid gap-4 grid-cols-2 md:grid-cols-4 stagger-children">
+        <Card className="card-interactive">
           <CardContent className="p-4 flex items-center gap-3">
-            <BookOpen className="h-8 w-8 text-blue-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10">
+              <BookOpen className="h-5 w-5 text-blue-500" />
+            </div>
             <div>
-              <p className="text-2xl font-bold">{list.length}</p>
-              <p className="text-xs text-muted-foreground">Total</p>
+              <p className="text-[20px] font-bold stat-value">{list.length}</p>
+              <p className="text-[11px] text-muted-foreground">Total</p>
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="card-interactive">
           <CardContent className="p-4 flex items-center gap-3">
-            <Clock className="h-8 w-8 text-yellow-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10">
+              <Clock className="h-5 w-5 text-amber-500" />
+            </div>
             <div>
-              <p className="text-2xl font-bold">{upcomingCount}</p>
-              <p className="text-xs text-muted-foreground">Due this week</p>
+              <p className="text-[20px] font-bold stat-value">
+                {upcomingCount}
+              </p>
+              <p className="text-[11px] text-muted-foreground">Due this week</p>
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="card-interactive">
           <CardContent className="p-4 flex items-center gap-3">
-            <AlertTriangle className="h-8 w-8 text-red-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10">
+              <AlertTriangle className="h-5 w-5 text-red-500" />
+            </div>
             <div>
-              <p className="text-2xl font-bold">{overdueCount}</p>
-              <p className="text-xs text-muted-foreground">Overdue</p>
+              <p className="text-[20px] font-bold stat-value">{overdueCount}</p>
+              <p className="text-[11px] text-muted-foreground">Overdue</p>
             </div>
           </CardContent>
         </Card>
-        <Card>
+        <Card className="card-interactive">
           <CardContent className="p-4 flex items-center gap-3">
-            <CheckCircle2 className="h-8 w-8 text-green-500" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10">
+              <CheckCircle2 className="h-5 w-5 text-emerald-500" />
+            </div>
             <div>
-              <p className="text-2xl font-bold">
+              <p className="text-[20px] font-bold stat-value">
                 {
                   list.filter((a) =>
                     ["completed", "submitted", "graded"].includes(a.status),
                   ).length
                 }
               </p>
-              <p className="text-xs text-muted-foreground">Completed</p>
+              <p className="text-[11px] text-muted-foreground">Completed</p>
             </div>
           </CardContent>
         </Card>
@@ -281,15 +295,17 @@ export default function AssignmentsPage() {
           ))}
         </div>
       ) : list.length === 0 ? (
-        <Card className="py-16 text-center">
+        <Card className="py-16 text-center animate-fade-in">
           <CardContent>
-            <BookOpen className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
-            <h3 className="text-lg font-medium">No assignments found</h3>
-            <p className="text-muted-foreground mb-4">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 mx-auto mb-4">
+              <BookOpen className="h-6 w-6 text-primary" />
+            </div>
+            <h3 className="text-[16px] font-semibold">No assignments found</h3>
+            <p className="text-[13px] text-muted-foreground mt-1 mb-5">
               Create your first assignment or adjust filters
             </p>
-            <Button onClick={() => setShowCreate(true)}>
-              <Plus className="mr-2 h-4 w-4" /> Create Assignment
+            <Button onClick={() => setShowCreate(true)} className="gap-1.5">
+              <Plus className="h-4 w-4" /> Create Assignment
             </Button>
           </CardContent>
         </Card>
@@ -297,7 +313,10 @@ export default function AssignmentsPage() {
         <div className="space-y-6">
           {Object.entries(grouped).map(([module, moduleAssignments]) => (
             <div key={module}>
-              <h2 className="text-lg font-semibold mb-3">{module}</h2>
+              <h2 className="text-[15px] font-semibold mb-3 flex items-center gap-2">
+                <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+                {module}
+              </h2>
               <div className="space-y-2">
                 {moduleAssignments.map((assignment) => {
                   const isOverdue =
@@ -309,13 +328,13 @@ export default function AssignmentsPage() {
                   return (
                     <Card
                       key={assignment.id}
-                      className={`transition-all hover:shadow-sm ${isOverdue ? "border-red-300 dark:border-red-800" : ""}`}
+                      className={`card-interactive ${isOverdue ? "border-red-300 dark:border-red-800" : ""}`}
                     >
                       <CardContent className="p-4">
                         <div className="flex items-start justify-between gap-4">
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-2 flex-wrap">
-                              <h3 className="font-medium">
+                              <h3 className="text-[14px] font-medium">
                                 {assignment.title}
                               </h3>
                               <span
@@ -335,11 +354,11 @@ export default function AssignmentsPage() {
                               )}
                             </div>
                             {assignment.description && (
-                              <p className="text-sm text-muted-foreground line-clamp-1 mt-1">
+                              <p className="text-[12px] text-muted-foreground line-clamp-1 mt-1">
                                 {assignment.description}
                               </p>
                             )}
-                            <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
+                            <div className="mt-2 flex flex-wrap items-center gap-3 text-[11px] text-muted-foreground">
                               <span>Semester: {assignment.semester}</span>
                               {assignment.weight > 0 && (
                                 <span>Weight: {assignment.weight}%</span>

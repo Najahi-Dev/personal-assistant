@@ -141,13 +141,16 @@ export default function AssistantPage() {
   }
 
   return (
-    <div className="flex flex-col h-[calc(100vh-8rem)]">
+    <div className="page-enter flex flex-col h-[calc(100vh-8rem)]">
       {/* Header */}
-      <div className="mb-4">
-        <h1 className="text-2xl font-bold flex items-center gap-2">
-          <Bot className="h-6 w-6" /> AI Finance Coach
+      <div className="mb-4 animate-fade-in">
+        <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight flex items-center gap-2.5">
+          <div className="icon-box h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
+            <Bot className="h-5 w-5 text-primary" />
+          </div>
+          AI Finance Coach
         </h1>
-        <p className="text-muted-foreground">
+        <p className="text-[14px] text-muted-foreground mt-1">
           Get AI-powered insights and suggestions based on your spending
           patterns
         </p>
@@ -156,28 +159,32 @@ export default function AssistantPage() {
       {/* Chat Area */}
       <ScrollArea className="flex-1 pr-4">
         {messages.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16">
-            <Sparkles className="h-16 w-16 text-muted-foreground mb-4" />
-            <h2 className="text-lg font-medium mb-2">Start a conversation</h2>
-            <p className="text-muted-foreground text-center max-w-md mb-8">
+          <div className="flex flex-col items-center justify-center py-16 animate-fade-in-up">
+            <div className="h-20 w-20 rounded-2xl bg-primary/10 flex items-center justify-center mb-5">
+              <Sparkles className="h-10 w-10 text-primary" />
+            </div>
+            <h2 className="text-[18px] font-semibold mb-1.5">
+              Start a conversation
+            </h2>
+            <p className="text-[13px] text-muted-foreground text-center max-w-md mb-8">
               Ask the AI coach to analyze your finances, find savings
               opportunities, or create budget plans.
             </p>
 
             {/* Quick Actions */}
-            <div className="grid gap-3 grid-cols-2 max-w-md">
+            <div className="grid gap-3 grid-cols-2 max-w-md stagger-children">
               {quickActions.map((action) => (
                 <Button
                   key={action.label}
                   variant="outline"
-                  className="h-auto py-3 px-4 justify-start gap-3"
+                  className="h-auto py-3 px-4 justify-start gap-3 hover-lift"
                   onClick={() =>
                     handleAnalyze(action.getParams(), action.label)
                   }
                   disabled={analyze.isPending}
                 >
-                  <action.icon className="h-4 w-4 shrink-0" />
-                  <span className="text-sm text-left">{action.label}</span>
+                  <action.icon className="h-4 w-4 shrink-0 text-primary" />
+                  <span className="text-[13px] text-left">{action.label}</span>
                 </Button>
               ))}
             </div>
@@ -193,17 +200,17 @@ export default function AssistantPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-3">
+                  <div className="space-y-3 animate-fade-in">
                     {/* Summary */}
                     <div className="flex gap-3">
                       <div className="shrink-0 mt-1">
-                        <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
-                          <Bot className="h-4 w-4" />
+                        <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+                          <Bot className="h-4 w-4 text-primary" />
                         </div>
                       </div>
                       <div className="flex-1 space-y-3">
-                        <div className="bg-muted rounded-2xl rounded-bl-md p-4">
-                          <p className="text-sm whitespace-pre-line">
+                        <div className="bg-muted/70 rounded-2xl rounded-bl-md p-4">
+                          <p className="text-[13px] leading-relaxed whitespace-pre-line">
                             {msg.content}
                           </p>
                         </div>
@@ -212,10 +219,12 @@ export default function AssistantPage() {
                           <>
                             {/* Key Findings */}
                             {msg.response.key_findings?.length > 0 && (
-                              <Card>
+                              <Card className="card-interactive">
                                 <CardHeader className="pb-2">
-                                  <CardTitle className="text-sm flex items-center gap-2">
-                                    <Lightbulb className="h-4 w-4 text-yellow-500" />{" "}
+                                  <CardTitle className="text-[13px] font-semibold flex items-center gap-2">
+                                    <div className="h-6 w-6 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                                      <Lightbulb className="h-3.5 w-3.5 text-amber-500" />
+                                    </div>
                                     Key Findings
                                   </CardTitle>
                                 </CardHeader>
@@ -225,9 +234,9 @@ export default function AssistantPage() {
                                       (finding, i) => (
                                         <li
                                           key={i}
-                                          className="text-sm flex items-start gap-2"
+                                          className="text-[13px] flex items-start gap-2"
                                         >
-                                          <span className="text-muted-foreground mt-0.5">
+                                          <span className="text-primary mt-0.5">
                                             •
                                           </span>
                                           <span>{finding}</span>
@@ -241,10 +250,12 @@ export default function AssistantPage() {
 
                             {/* Alerts */}
                             {msg.response.alerts?.length > 0 && (
-                              <Card className="border-yellow-200 dark:border-yellow-800">
+                              <Card className="card-interactive border-amber-200 dark:border-amber-500/30">
                                 <CardHeader className="pb-2">
-                                  <CardTitle className="text-sm flex items-center gap-2">
-                                    <ShieldAlert className="h-4 w-4 text-yellow-500" />{" "}
+                                  <CardTitle className="text-[13px] font-semibold flex items-center gap-2">
+                                    <div className="h-6 w-6 rounded-lg bg-amber-500/10 flex items-center justify-center">
+                                      <ShieldAlert className="h-3.5 w-3.5 text-amber-500" />
+                                    </div>
                                     Alerts
                                   </CardTitle>
                                 </CardHeader>
@@ -260,10 +271,12 @@ export default function AssistantPage() {
 
                             {/* Suggestions */}
                             {msg.response.suggestions?.length > 0 && (
-                              <Card>
+                              <Card className="card-interactive">
                                 <CardHeader className="pb-2">
-                                  <CardTitle className="text-sm flex items-center gap-2">
-                                    <Sparkles className="h-4 w-4 text-blue-500" />{" "}
+                                  <CardTitle className="text-[13px] font-semibold flex items-center gap-2">
+                                    <div className="h-6 w-6 rounded-lg bg-blue-500/10 flex items-center justify-center">
+                                      <Sparkles className="h-3.5 w-3.5 text-blue-500" />
+                                    </div>
                                     Suggestions
                                   </CardTitle>
                                 </CardHeader>
@@ -305,9 +318,9 @@ export default function AssistantPage() {
 
                             {showExplainability === idx &&
                               msg.response.explainability?.drivers && (
-                                <Card className="bg-muted/50">
+                                <Card className="bg-muted/30 border-dashed">
                                   <CardHeader className="pb-2">
-                                    <CardTitle className="text-sm">
+                                    <CardTitle className="text-[13px] font-semibold">
                                       Spending Drivers
                                     </CardTitle>
                                   </CardHeader>
@@ -333,15 +346,15 @@ export default function AssistantPage() {
 
             {/* Loading indicator */}
             {analyze.isPending && (
-              <div className="flex gap-3">
+              <div className="flex gap-3 animate-fade-in">
                 <div className="shrink-0 mt-1">
-                  <div className="h-8 w-8 rounded-full bg-muted flex items-center justify-center">
-                    <Bot className="h-4 w-4" />
+                  <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Bot className="h-4 w-4 text-primary" />
                   </div>
                 </div>
-                <div className="bg-muted rounded-2xl rounded-bl-md p-4 flex items-center gap-2">
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span className="text-sm text-muted-foreground">
+                <div className="bg-muted/70 rounded-2xl rounded-bl-md p-4 flex items-center gap-2">
+                  <Loader2 className="h-4 w-4 animate-spin text-primary" />
+                  <span className="text-[13px] text-muted-foreground">
                     Analyzing your finances...
                   </span>
                 </div>
@@ -360,7 +373,7 @@ export default function AssistantPage() {
                 key={action.label}
                 variant="outline"
                 size="sm"
-                className="h-7 text-xs gap-1.5"
+                className="h-7 text-[11px] gap-1.5"
                 onClick={() => handleAnalyze(action.getParams(), action.label)}
                 disabled={analyze.isPending}
               >
@@ -375,7 +388,7 @@ export default function AssistantPage() {
             <MessageSquare className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <input
               type="text"
-              className="w-full rounded-lg border bg-background px-10 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring"
+              className="w-full rounded-xl border bg-background px-10 py-2.5 text-[13px] focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/30 transition-all duration-200"
               placeholder="Ask about your finances..."
               value={customPrompt}
               onChange={(e) => setCustomPrompt(e.target.value)}
@@ -384,6 +397,7 @@ export default function AssistantPage() {
           </div>
           <Button
             type="submit"
+            className="rounded-xl"
             disabled={analyze.isPending || !customPrompt.trim()}
           >
             {analyze.isPending ? (
@@ -400,14 +414,14 @@ export default function AssistantPage() {
 
 function AlertItem({ alert }: { alert: AiAlert }) {
   const icons = {
-    overspend: <TrendingDown className="h-4 w-4 text-red-500" />,
-    anomaly: <AlertTriangle className="h-4 w-4 text-yellow-500" />,
-    upcoming_bill: <DollarSign className="h-4 w-4 text-blue-500" />,
+    overspend: <TrendingDown className="h-3.5 w-3.5 text-red-500" />,
+    anomaly: <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />,
+    upcoming_bill: <DollarSign className="h-3.5 w-3.5 text-blue-500" />,
   };
 
   return (
-    <div className="flex items-start gap-2 text-sm">
-      {icons[alert.type]}
+    <div className="flex items-start gap-2.5 text-[13px] py-0.5">
+      <span className="mt-0.5">{icons[alert.type]}</span>
       <span>{alert.message}</span>
     </div>
   );
@@ -415,9 +429,9 @@ function AlertItem({ alert }: { alert: AiAlert }) {
 
 function SuggestionItem({ suggestion }: { suggestion: AiSuggestion }) {
   return (
-    <div className="rounded-lg border p-3 space-y-1.5">
+    <div className="rounded-xl border p-3.5 space-y-2 hover:border-primary/20 transition-colors duration-200">
       <div className="flex items-center justify-between">
-        <h4 className="font-medium text-sm">{suggestion.title}</h4>
+        <h4 className="font-medium text-[13px]">{suggestion.title}</h4>
         <div className="flex items-center gap-2">
           <span
             className={`rounded-full px-2 py-0.5 text-[10px] font-medium ${confidenceColors[suggestion.confidence]}`}
@@ -431,11 +445,11 @@ function SuggestionItem({ suggestion }: { suggestion: AiSuggestion }) {
           )}
         </div>
       </div>
-      <p className="text-xs text-muted-foreground">
-        <strong>Why:</strong> {suggestion.why}
+      <p className="text-[12px] text-muted-foreground leading-relaxed">
+        <strong className="text-foreground/80">Why:</strong> {suggestion.why}
       </p>
-      <p className="text-xs text-muted-foreground">
-        <strong>How:</strong> {suggestion.how}
+      <p className="text-[12px] text-muted-foreground leading-relaxed">
+        <strong className="text-foreground/80">How:</strong> {suggestion.how}
       </p>
     </div>
   );
@@ -445,8 +459,8 @@ function DriverItem({ driver }: { driver: AiDriver }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <span className="font-medium text-sm">{driver.category}</span>
-        <span className="text-sm font-medium">
+        <span className="font-medium text-[13px]">{driver.category}</span>
+        <span className="text-[13px] font-semibold tabular-nums">
           {formatCurrency(driver.amount)}
         </span>
       </div>
@@ -455,12 +469,12 @@ function DriverItem({ driver }: { driver: AiDriver }) {
           {driver.transactions_sample.map((tx, i) => (
             <div
               key={i}
-              className="text-xs text-muted-foreground flex items-center justify-between"
+              className="text-[11px] text-muted-foreground flex items-center justify-between py-0.5"
             >
               <span>
                 {tx.date} — {tx.note || "No note"}
               </span>
-              <span>{formatCurrency(tx.amount)}</span>
+              <span className="tabular-nums">{formatCurrency(tx.amount)}</span>
             </div>
           ))}
         </div>

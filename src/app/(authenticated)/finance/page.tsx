@@ -99,20 +99,30 @@ const COLORS = [
 
 export default function FinancePage() {
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 page-enter">
       <div>
-        <h1 className="text-2xl font-bold">Finance</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight">
+          Finance
+        </h1>
+        <p className="text-[14px] text-muted-foreground mt-0.5">
           Track income, expenses, budgets, and analytics
         </p>
       </div>
 
       <Tabs defaultValue="transactions" className="space-y-4">
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="transactions">Transactions</TabsTrigger>
-          <TabsTrigger value="budgets">Budgets</TabsTrigger>
-          <TabsTrigger value="recurring">Recurring</TabsTrigger>
-          <TabsTrigger value="analytics">Analytics</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-4 h-10">
+          <TabsTrigger value="transactions" className="text-[13px]">
+            Transactions
+          </TabsTrigger>
+          <TabsTrigger value="budgets" className="text-[13px]">
+            Budgets
+          </TabsTrigger>
+          <TabsTrigger value="recurring" className="text-[13px]">
+            Recurring
+          </TabsTrigger>
+          <TabsTrigger value="analytics" className="text-[13px]">
+            Analytics
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="transactions">
@@ -218,15 +228,15 @@ function TransactionsTab() {
       {/* Summary + Actions */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-green-500" />
-            <span className="text-sm font-medium">
+          <div className="flex items-center gap-2 bg-emerald-50 dark:bg-emerald-500/10 rounded-lg px-3 py-1.5">
+            <TrendingUp className="h-4 w-4 text-emerald-500" />
+            <span className="text-[13px] font-semibold text-emerald-700 dark:text-emerald-400">
               {formatCurrency(monthIncome)}
             </span>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 bg-red-50 dark:bg-red-500/10 rounded-lg px-3 py-1.5">
             <TrendingDown className="h-4 w-4 text-red-500" />
-            <span className="text-sm font-medium">
+            <span className="text-[13px] font-semibold text-red-700 dark:text-red-400">
               {formatCurrency(monthExpenses)}
             </span>
           </div>
@@ -526,7 +536,7 @@ function BudgetsTab() {
           <Button variant="outline" size="icon" onClick={() => changeMonth(-1)}>
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <h2 className="text-lg font-semibold">{monthLabel}</h2>
+          <h2 className="text-[16px] font-semibold">{monthLabel}</h2>
           <Button variant="outline" size="icon" onClick={() => changeMonth(1)}>
             <ChevronRight className="h-4 w-4" />
           </Button>

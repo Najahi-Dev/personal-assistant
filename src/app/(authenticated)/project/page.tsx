@@ -69,20 +69,21 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const statusColors: Record<ProjectStatus, string> = {
-  planning: "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300",
+  planning: "bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300",
   in_progress:
-    "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300",
+    "bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300",
   completed:
-    "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300",
-  on_hold: "bg-gray-100 text-gray-700 dark:bg-gray-900 dark:text-gray-300",
+    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300",
+  on_hold: "bg-gray-100 text-gray-600 dark:bg-gray-800/60 dark:text-gray-400",
 };
 
 const milestoneStatusColors: Record<MilestoneStatus, string> = {
-  pending: "bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300",
-  in_progress: "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300",
+  pending: "bg-gray-100 text-gray-600 dark:bg-gray-800/60 dark:text-gray-400",
+  in_progress:
+    "bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300",
   completed:
-    "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300",
-  overdue: "bg-red-100 text-red-700 dark:bg-red-900 dark:text-red-300",
+    "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300",
+  overdue: "bg-red-100 text-red-600 dark:bg-red-900/60 dark:text-red-300",
 };
 
 const taskColumnLabels: Record<TaskStatus, string> = {
@@ -91,11 +92,17 @@ const taskColumnLabels: Record<TaskStatus, string> = {
   done: "Done",
 };
 
+const taskColumnIcons: Record<TaskStatus, string> = {
+  todo: "bg-gray-400",
+  doing: "bg-blue-500",
+  done: "bg-emerald-500",
+};
+
 const priorityColors: Record<AssignmentPriority, string> = {
-  low: "bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-400",
-  medium: "bg-blue-100 text-blue-600 dark:bg-blue-900 dark:text-blue-400",
-  high: "bg-orange-100 text-orange-600 dark:bg-orange-900 dark:text-orange-400",
-  urgent: "bg-red-100 text-red-600 dark:bg-red-900 dark:text-red-400",
+  low: "bg-gray-100 text-gray-600 dark:bg-gray-800/60 dark:text-gray-400",
+  medium: "bg-blue-100 text-blue-600 dark:bg-blue-900/60 dark:text-blue-400",
+  high: "bg-amber-100 text-amber-600 dark:bg-amber-900/60 dark:text-amber-400",
+  urgent: "bg-red-100 text-red-600 dark:bg-red-900/60 dark:text-red-400",
 };
 
 export default function ProjectPage() {
@@ -123,11 +130,13 @@ function ProjectList({ onSelect }: { onSelect: (id: string) => void }) {
   const [showCreate, setShowCreate] = useState(false);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 page-enter">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold">Projects</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-[24px] sm:text-[28px] font-bold tracking-tight">
+            Projects
+          </h1>
+          <p className="text-[14px] text-muted-foreground mt-0.5">
             Track your final year project and milestones
           </p>
         </div>
@@ -156,33 +165,42 @@ function ProjectList({ onSelect }: { onSelect: (id: string) => void }) {
       {isLoading ? (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <Skeleton key={i} className="h-48 rounded-xl" />
+            <Card key={i}>
+              <CardContent className="p-5">
+                <Skeleton className="h-5 w-3/4 mb-3" />
+                <Skeleton className="h-3 w-16 rounded-full mb-3" />
+                <Skeleton className="h-4 w-full mb-2" />
+                <Skeleton className="h-4 w-2/3" />
+              </CardContent>
+            </Card>
           ))}
         </div>
       ) : (projects as Project[])?.length === 0 ? (
-        <Card className="py-16 text-center">
+        <Card className="py-16 text-center animate-fade-in">
           <CardContent>
-            <Target className="mx-auto mb-4 h-12 w-12 text-muted-foreground" />
-            <h3 className="text-lg font-medium">No projects yet</h3>
-            <p className="text-muted-foreground mb-4">
+            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 mx-auto mb-4">
+              <Target className="h-6 w-6 text-primary" />
+            </div>
+            <h3 className="text-[16px] font-semibold">No projects yet</h3>
+            <p className="text-[13px] text-muted-foreground mt-1 mb-5">
               Create your first project to get started
             </p>
-            <Button onClick={() => setShowCreate(true)}>
-              <Plus className="mr-2 h-4 w-4" /> Create Project
+            <Button onClick={() => setShowCreate(true)} className="gap-1.5">
+              <Plus className="h-4 w-4" /> Create Project
             </Button>
           </CardContent>
         </Card>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 stagger-children">
           {(projects as Project[])?.map((project) => (
             <Card
               key={project.id}
-              className="cursor-pointer transition-all hover:shadow-md"
+              className="cursor-pointer card-interactive group"
               onClick={() => onSelect(project.id)}
             >
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between">
-                  <CardTitle className="text-lg line-clamp-1">
+                  <CardTitle className="text-[15px] line-clamp-1 group-hover:text-primary transition-colors">
                     {project.title}
                   </CardTitle>
                   <DropdownMenu>
@@ -216,11 +234,11 @@ function ProjectList({ onSelect }: { onSelect: (id: string) => void }) {
               </CardHeader>
               <CardContent>
                 {project.description && (
-                  <p className="text-sm text-muted-foreground line-clamp-2 mb-3">
+                  <p className="text-[13px] text-muted-foreground line-clamp-2 mb-3">
                     {project.description}
                   </p>
                 )}
-                <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                <div className="flex items-center gap-4 text-[11px] text-muted-foreground">
                   {project.start_date && (
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3 w-3" />{" "}
@@ -297,15 +315,22 @@ function ProjectDetail({
   if (!p) return null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 page-enter">
       {/* Header */}
       <div className="flex items-center gap-3">
-        <Button variant="ghost" size="icon" onClick={onBack}>
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={onBack}
+          className="shrink-0"
+        >
           <ChevronLeft className="h-5 w-5" />
         </Button>
-        <div className="flex-1">
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold">{p.title}</h1>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="text-[22px] sm:text-[26px] font-bold tracking-tight truncate">
+              {p.title}
+            </h1>
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${statusColors[p.status]}`}
             >
@@ -313,7 +338,9 @@ function ProjectDetail({
             </span>
           </div>
           {p.description && (
-            <p className="text-muted-foreground mt-1">{p.description}</p>
+            <p className="text-[13px] text-muted-foreground mt-1 line-clamp-2">
+              {p.description}
+            </p>
           )}
         </div>
         <Dialog open={showEditProject} onOpenChange={setShowEditProject}>
@@ -341,35 +368,35 @@ function ProjectDetail({
       </div>
 
       {/* Progress Cards */}
-      <div className="grid gap-4 md:grid-cols-3">
-        <Card>
+      <div className="grid gap-4 md:grid-cols-3 stagger-children">
+        <Card className="card-interactive">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium">Milestones</span>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-[13px] font-medium">Milestones</span>
+              <span className="text-[13px] text-muted-foreground tabular-nums">
                 {completedMilestones}/{totalMilestones}
               </span>
             </div>
             <Progress value={milestoneProgress} className="h-2" />
           </CardContent>
         </Card>
-        <Card>
+        <Card className="card-interactive">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium">Tasks</span>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-[13px] font-medium">Tasks</span>
+              <span className="text-[13px] text-muted-foreground tabular-nums">
                 {doneTasks}/{totalTasks}
               </span>
             </div>
             <Progress value={taskProgress} className="h-2" />
           </CardContent>
         </Card>
-        <Card>
+        <Card className="card-interactive">
           <CardContent className="p-4">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium">Timeline</span>
+              <span className="text-[13px] font-medium">Timeline</span>
             </div>
-            <div className="flex gap-4 text-sm text-muted-foreground">
+            <div className="flex gap-4 text-[12px] text-muted-foreground">
               {p.start_date && <span>Start: {formatDate(p.start_date)}</span>}
               {p.end_date && <span>End: {formatDate(p.end_date)}</span>}
               {!p.start_date && !p.end_date && <span>No dates set</span>}
@@ -400,7 +427,7 @@ function ProjectDetail({
       {activeTab === "board" && (
         <div>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Task Board</h2>
+            <h2 className="text-[16px] font-semibold">Task Board</h2>
             <Dialog open={showAddTask} onOpenChange={setShowAddTask}>
               <DialogTrigger asChild>
                 <Button size="sm">
@@ -436,13 +463,23 @@ function ProjectDetail({
                 return (
                   <div
                     key={status}
-                    className="rounded-lg border bg-muted/30 p-3"
+                    className="rounded-xl border bg-muted/30 p-3 kanban-column"
                   >
                     <div className="mb-3 flex items-center justify-between">
-                      <h3 className="font-medium text-sm">
-                        {taskColumnLabels[status]}
-                      </h3>
-                      <Badge variant="secondary">{columnTasks.length}</Badge>
+                      <div className="flex items-center gap-2">
+                        <div
+                          className={`h-2 w-2 rounded-full ${taskColumnIcons[status]}`}
+                        />
+                        <h3 className="font-medium text-[13px]">
+                          {taskColumnLabels[status]}
+                        </h3>
+                      </div>
+                      <Badge
+                        variant="secondary"
+                        className="text-[11px] h-5 min-w-[20px] justify-center"
+                      >
+                        {columnTasks.length}
+                      </Badge>
                     </div>
                     <div className="space-y-2">
                       {columnTasks.map((task) => (
@@ -462,8 +499,8 @@ function ProjectDetail({
                         />
                       ))}
                       {columnTasks.length === 0 && (
-                        <p className="text-xs text-muted-foreground text-center py-4">
-                          No tasks
+                        <p className="text-[12px] text-muted-foreground text-center py-6 italic">
+                          No tasks yet
                         </p>
                       )}
                     </div>
@@ -479,7 +516,7 @@ function ProjectDetail({
       {activeTab === "milestones" && (
         <div>
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-lg font-semibold">Milestones</h2>
+            <h2 className="text-[16px] font-semibold">Milestones</h2>
             <Dialog open={showAddMilestone} onOpenChange={setShowAddMilestone}>
               <DialogTrigger asChild>
                 <Button size="sm">
@@ -644,12 +681,12 @@ function TaskCard({
   };
 
   return (
-    <Card className="transition-all hover:shadow-sm">
+    <Card className="card-interactive group">
       <CardContent className="p-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium truncate">{task.title}</p>
-            <div className="mt-1 flex items-center gap-2">
+            <p className="text-[13px] font-medium truncate">{task.title}</p>
+            <div className="mt-1.5 flex items-center gap-2">
               <span
                 className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${priorityColors[task.priority]}`}
               >
