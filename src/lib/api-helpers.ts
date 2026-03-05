@@ -1,0 +1,23 @@
+import { createClient } from '@/lib/supabase/server'
+import { NextResponse } from 'next/server'
+
+export async function getAuthUser() {
+  const supabase = await createClient()
+  const { data: { user }, error } = await supabase.auth.getUser()
+  if (error || !user) {
+    return { user: null, supabase, error: 'Unauthorized' }
+  }
+  return { user, supabase, error: null }
+}
+
+export function jsonResponse(data: unknown, status = 200) {
+  return NextResponse.json(data, { status })
+}
+
+export function errorResponse(message: string, status = 400) {
+  return NextResponse.json({ error: message }, { status })
+}
+
+export function unauthorizedResponse() {
+  return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+}
